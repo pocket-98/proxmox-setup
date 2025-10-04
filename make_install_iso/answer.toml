@@ -1,0 +1,29 @@
+[global]
+keyboard = "en-us"
+country = "us"
+fqdn = "sausage.house"
+mailto = "noreply@sausage.house"
+timezone = "America/Denver"
+root-password = "asdfasdfasdf"
+root-ssh-keys = [
+    "ssh-rsa AAAA..."
+]
+
+[network]
+source = "from-answer"
+
+# proxmox-auto-install-assistant device-info -t network
+filter.ID_NET_NAME_MAC = "enx40..."
+cidr = "192.168.1.6/24"
+gateway = "192.168.1.1"
+dns = "1.1.1.1"
+
+[disk-setup]
+# proxmox-auto-install-assistant device-info -t disk
+filter.ID_SERIAL = "Samsung_SSD_850_..."
+filesystem = "ext4"
+lvm.maxvz = 0
+
+[first-boot]
+source = "from-iso"
+ordering = "fully-up"
